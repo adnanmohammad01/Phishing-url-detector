@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phishing Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <div class="container">
+        <h1>Phishing Detection Tool</h1>
+
+        <form id="phishing-form" action="/predict" method="post">
+            <input 
+                type="text" 
+                name="url" 
+                id="url-input" 
+                placeholder="Enter a URL to check..." 
+                required 
+                value="{{ url_entered }}" 
+            />
+            <button type="submit">Check</button>
+        </form>
+
+        {% if prediction_text %}
+            <div class="result-box">
+                {% if 'Phishing' in prediction_text %}
+                    <h2 style="color: red;">Phishing Link Detected!</h2>
+                    <p>This link is dangerous. Do not proceed.</p>
+                {% else %}
+                    <h2 style="color: green;">Legitimate Link</h2>
+                    <p>This link is safe to use.</p>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
